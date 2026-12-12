@@ -44,7 +44,7 @@ table financials
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Manufacturing Price'
-		dataType: int64
+		dataType: decimal
 		formatString: 0
 		lineageTag: b6aba6f2-1a3c-4633-9f48-3e9d002fb3cb
 		summarizeBy: sum
@@ -81,18 +81,8 @@ table financials
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Sales
-		dataType: decimal
-		lineageTag: 7332d077-b1f0-4aa7-8a0a-6385f002ba74
-		summarizeBy: sum
-		sourceColumn: Sales
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column COGS
-		dataType: double
+		dataType: decimal
 		lineageTag: dfb4499c-bf4c-4b14-af06-644d602ae324
 		summarizeBy: sum
 		sourceColumn: COGS
@@ -153,16 +143,27 @@ table financials
 
 		annotation SummarizationSetBy = Automatic
 
+	column Sales
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 8dbac322-9c5d-439d-abec-2890f31bb906
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
 	partition financials = m
 		mode: import
 		source =
 				let
-				 Source = Excel.Workbook(File.Contents("C:\Program Files\WindowsApps\Microsoft.MicrosoftPowerBIDesktop_2.158.1177.0_x64__8wekyb3d8bbwe\bin\SampleData\Financial Sample.xlsx"), null, true),
+				 Source = Excel.Workbook(File.Contents("C:\Users\filip\Desktop\Repositórios git\projetos\powerbi-financial-sample\data\Financial Sample.xlsx"), null, true),
 				    financials_Table = Source{[Item="financials",Kind="Table"]}[Data],
-				    #"Tipo Alterado" = Table.TransformColumnTypes(financials_Table,{{"Segment", type text}, {"Country", type text}, {"Product", type text}, {"Discount Band", type text}, {"Units Sold", type number}, {"Manufacturing Price", Int64.Type}, {"Sale Price", Int64.Type}, {"Gross Sales", type number}, {"Discounts", type number}, {"Sales", type number}, {"COGS", type number}, {"Profit", type number}, {"Date", type date}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Year", Int64.Type}}),
-				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado",{{"Sales", Currency.Type}, {"Profit", Currency.Type}, {"Discounts", Currency.Type}, {"Gross Sales", Currency.Type}, {"Sale Price", Currency.Type}})
+				    #"Colunas Renomeadas" = Table.RenameColumns(financials_Table,{{" Sales", "Sales"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Segment", type text}, {"Country", type text}, {"Product", type text}, {"Discount Band", type text}, {"Units Sold", type number}, {"Manufacturing Price", Currency.Type}, {"Sale Price", Currency.Type}, {"Gross Sales", Currency.Type}, {"Discounts", Currency.Type}, {"Sales", Currency.Type}, {"COGS", Currency.Type}, {"Profit", Currency.Type}, {"Date", type date}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Year", Int64.Type}})
 				in
-				 #"Tipo Alterado1"
+				    #"Tipo Alterado"
 
 	annotation PBI_NavigationStepName = Navegação
 
