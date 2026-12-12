@@ -1,0 +1,17 @@
+# Power BI Project (.pbip) — arquivos locais gerados pelo Power BI Desktop
+# (linhas padrão recomendadas pela Microsoft)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+**/.user/
+
+# Arquivo binário antigo — o projeto versionado é o .pbip
+*.pbix
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code — configurações pessoais da máquina
+.vscode/
