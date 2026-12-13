@@ -45,61 +45,69 @@ table financials
 
 	column 'Manufacturing Price'
 		dataType: decimal
-		formatString: 0
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: b6aba6f2-1a3c-4633-9f48-3e9d002fb3cb
 		summarizeBy: sum
 		sourceColumn: Manufacturing Price
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
 	column 'Sale Price'
 		dataType: decimal
-		formatString: 0
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 6a253e31-4133-418b-adb5-f59c25bed97b
 		summarizeBy: sum
 		sourceColumn: Sale Price
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
 	column 'Gross Sales'
 		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 89cd1caf-37cb-403b-b126-6479221dd752
 		summarizeBy: sum
 		sourceColumn: Gross Sales
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	column Discounts
 		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: fe4fb9be-b5b7-44a4-8d13-b58a679d860b
 		summarizeBy: sum
 		sourceColumn: Discounts
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	column COGS
 		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: dfb4499c-bf4c-4b14-af06-644d602ae324
 		summarizeBy: sum
 		sourceColumn: COGS
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	column Profit
 		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: aa31f092-a374-4b39-bb77-3c7178a1de84
 		summarizeBy: sum
 		sourceColumn: Profit
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	column Date
 		dataType: dateTime
@@ -145,14 +153,14 @@ table financials
 
 	column Sales
 		dataType: decimal
-		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 8dbac322-9c5d-439d-abec-2890f31bb906
 		summarizeBy: sum
 		sourceColumn: Sales
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	partition financials = m
 		mode: import
