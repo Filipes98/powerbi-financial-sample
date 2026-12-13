@@ -4,10 +4,10 @@
   "position": {
     "x": 512.16494845360819,
     "y": 101.44329896907216,
-    "z": 5000,
+    "z": 4000,
     "height": 398.35051546391753,
     "width": 413.1958762886598,
-    "tabOrder": 5000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -484,28 +484,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c52c834aa0b617bd2d3c",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "financials"
-                  }
-                },
-                "Property": "Units Sold"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
