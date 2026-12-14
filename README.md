@@ -24,4 +24,3 @@ Projeto prático do **1º desafio (Módulo 1)** da Formação Power BI Analyst (
 ## Observações técnicas
 - O arquivo de origem (`Financial Sample.xlsx`) fica no repositório para reprodução simples do desafio.
 - Projeto salvo e versionado no formato Power BI Project (`.pbip`), conforme alternativa prevista nas instruções da DIO para quem não utiliza PowerPoint.
-- Os números acima seguem a conferência feita na base/telas; se quiser ajustar algum arredondamento após a última checagem visual, basta atualizar esta seção.
